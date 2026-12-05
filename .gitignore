@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+outputs/
+*.onnx
+tests/fixtures/*.jpg
+.DS_Store

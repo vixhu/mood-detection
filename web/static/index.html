@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Face reading</p>
+      <h1>Mood</h1>
+    </div>
+    <p class="lede">Estimates the expression on each face in front of the camera. Eight classes, from the FER+ research model.</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="stage" aria-label="Camera preview with mood labels"></canvas>
+      <p id="status" class="status" role="status">Camera is off.</p>
+      <div class="controls">
+        <button id="start" type="button">Start camera</button>
+        <button id="snap" type="button">Snap</button>
+        <label class="file">
+          Upload photo
+          <input id="file" type="file" accept="image/*">
+        </label>
+      </div>
+    </section>
+
+    <aside class="readout" id="readout">
+      <p class="eyebrow">Primary face</p>
+      <h2 id="mood-word">—</h2>
+      <p id="mood-meta" class="meta">Waiting for a face.</p>
+      <ol id="bars" class="bars"></ol>
+      <ul id="others" class="others"></ul>
+    </aside>
+  </main>
+
+  <footer class="note">
+    Estimates only. Lighting, glasses, and turning away from the camera all change the result. This is not a medical or psychological assessment.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
